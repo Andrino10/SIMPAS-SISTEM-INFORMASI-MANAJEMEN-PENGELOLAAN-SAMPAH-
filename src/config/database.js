@@ -3,13 +3,13 @@ const path = require('path');
 const { pathToFileURL } = require('url');
 const { createClient } = require('@libsql/client');
 
-const DB_DIR = path.join(__dirname, '..', '..', 'database');
+const isVercel = Boolean(process.env.VERCEL);
+const DB_DIR = isVercel ? '/tmp' : path.join(__dirname, '..', '..', 'database');
 const DB_PATH = path.join(DB_DIR, 'simpas.db');
 
 const TURSO_DATABASE_URL = (process.env.TURSO_DATABASE_URL || '').trim();
 const TURSO_AUTH_TOKEN = (process.env.TURSO_AUTH_TOKEN || '').trim();
 const isCloudDb = Boolean(TURSO_DATABASE_URL);
-const isVercel = Boolean(process.env.VERCEL);
 
 let clientInstance = null;
 let initPromise = null;
@@ -25,15 +25,7 @@ function getClient() {
     return clientInstance;
   }
 
-  if (isVercel) {
-    const err = new Error(
-      'Konfigurasi database cloud belum diatur. Tambahkan TURSO_DATABASE_URL dan TURSO_AUTH_TOKEN pada Environment Variables Vercel.'
-    );
-    err.status = 500;
-    throw err;
-  }
-
-  // Mode lokal: pastikan folder database tersedia
+  // Mode lokal / fallback /tmp di Vercel jika Turso belum diatur
   if (!fs.existsSync(DB_DIR)) {
     fs.mkdirSync(DB_DIR, { recursive: true });
   }
