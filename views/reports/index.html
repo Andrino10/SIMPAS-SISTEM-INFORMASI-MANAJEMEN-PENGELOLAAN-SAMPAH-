@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laporan — SIMPAS</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div id="page-content" class="hidden">
+    <!-- Kop Surat (Hanya muncul saat dicetak) -->
+    <div class="report-print-header" id="print-header">
+      <h2 id="print-org-name">Unit Pengelola Sampah SIMPAS</h2>
+      <p id="print-org-address"></p>
+      <p style="font-weight:700;color:#14532d;margin-top:8px;" id="print-report-title">Laporan Pengelolaan Sampah</p>
+      <p id="print-report-period">-</p>
+    </div>
+
+    <!-- Filter Laporan -->
+    <div class="card mb-4 no-print">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title"><i data-lucide="file-bar-chart-2"></i> Filter &amp; Periode Laporan</h2>
+          <p class="card-subtitle">Pilih periode laporan untuk menampilkan rekapitulasi dari database</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-export-pdf" disabled>
+            <i data-lucide="file-text"></i>
+            <span>Export PDF</span>
+          </button>
+          <button type="button" class="btn btn-soft btn-sm" id="btn-export-excel" disabled>
+            <i data-lucide="file-spreadsheet"></i>
+            <span>Export Excel</span>
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-print" disabled>
+            <i data-lucide="printer"></i>
+            <span>Cetak Laporan</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <div class="report-tabs" role="tablist" aria-label="Jenis Laporan">
+          <button type="button" class="report-tab active" data-type="weekly" role="tab" aria-selected="true">Mingguan</button>
+          <button type="button" class="report-tab" data-type="monthly" role="tab" aria-selected="false">Bulanan</button>
+          <button type="button" class="report-tab" data-type="yearly" role="tab" aria-selected="false">Tahunan</button>
+          <button type="button" class="report-tab" data-type="custom" role="tab" aria-selected="false">Rentang Khusus</button>
+        </div>
+
+        <form id="report-filter-form" class="report-filter-bar">
+          <!-- Mingguan -->
+          <div class="form-group" data-filter-group="weekly">
+            <label class="form-label" for="weekly-date">Tanggal Referensi Minggu</label>
+            <input type="date" id="weekly-date" class="form-control">
+          </div>
+
+          <!-- Bulanan -->
+          <div class="form-group hidden" data-filter-group="monthly">
+            <label class="form-label" for="monthly-month">Bulan</label>
+            <select id="monthly-month" class="form-control"></select>
+          </div>
+          <div class="form-group hidden" data-filter-group="monthly">
+            <label class="form-label" for="monthly-year">Tahun</label>
+            <input type="number" id="monthly-year" class="form-control" min="2000" max="2100">
+          </div>
+
+          <!-- Tahunan -->
+          <div class="form-group hidden" data-filter-group="yearly">
+            <label class="form-label" for="yearly-year">Tahun</label>
+            <input type="number" id="yearly-year" class="form-control" min="2000" max="2100">
+          </div>
+
+          <!-- Khusus -->
+          <div class="form-group hidden" data-filter-group="custom">
+            <label class="form-label" for="custom-start">Tanggal Mulai</label>
+            <input type="date" id="custom-start" class="form-control">
+          </div>
+          <div class="form-group hidden" data-filter-group="custom">
+            <label class="form-label" for="custom-end">Tanggal Selesai</label>
+            <input type="date" id="custom-end" class="form-control">
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="btn-load-report">
+            <i data-lucide="search"></i>
+            <span>Tampilkan Laporan</span>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Header Ringkasan Laporan -->
+    <div class="card mb-4">
+      <div class="summary-strip" id="report-meta-strip">
+        <div>
+          <strong id="report-title-display">Laporan Pengelolaan Sampah</strong>
+          <div style="font-size:12.5px;color:var(--gray-600);" id="report-period-display">Memuat data...</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+          <span>Total Data: <strong id="report-total-records">0</strong></span>
+          <span>Total Berat: <strong id="report-total-weight">0 kg</strong></span>
+          <span id="report-comparison-wrap"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Kartu Total per Kategori -->
+    <section class="stats-grid-4" id="report-category-cards" aria-label="Ringkasan per Kategori"></section>
+
+    <!-- Grafik Perkembangan Jumlah Sampah -->
+    <div class="card mb-4">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title"><i data-lucide="bar-chart-3"></i> <span id="report-chart-title">Grafik Jumlah Sampah Harian</span></h2>
+          <p class="card-subtitle" id="report-chart-subtitle">Distribusi berat sampah pada periode yang dipilih (kg)</p>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="chart-container">
+          <canvas id="reportChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabel Rekap Kategori & Jenis -->
+    <section class="grid-2 mb-4">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title"><i data-lucide="folder-tree"></i> Rekapitulasi Kategori</h2>
+            <p class="card-subtitle">Total berat dan persentase per kategori induk</p>
+          </div>
+        </div>
+        <div class="table-responsive" id="report-category-table"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title"><i data-lucide="tags"></i> Rincian Jenis Sampah</h2>
+            <p class="card-subtitle">Akumulasi berat berdasarkan masing-masing jenis sampah</p>
+          </div>
+        </div>
+        <div class="table-responsive" id="report-type-table"></div>
+      </div>
+    </section>
+
+    <!-- Tabel Detail Pencatatan -->
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title"><i data-lucide="list"></i> Detail Data Pencatatan</h2>
+          <p class="card-subtitle">Seluruh data transaksi sampah yang termasuk dalam periode laporan</p>
+        </div>
+      </div>
+      <div class="table-responsive" id="report-records-table"></div>
+    </div>
+  </div>
+
+  <script src="/vendor/lucide.js"></script>
+  <script src="/vendor/chart.js"></script>
+  <script src="/vendor/jspdf.js"></script>
+  <script src="/vendor/jspdf-autotable.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/reports.js"></script>
+</body>
+</html>

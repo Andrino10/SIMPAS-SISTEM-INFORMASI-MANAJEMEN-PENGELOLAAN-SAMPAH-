@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kategori Sampah — SIMPAS</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div id="page-content" class="hidden">
+    <div class="grid-categories">
+      <!-- Daftar Kategori Induk -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title"><i data-lucide="folder-tree"></i> Kategori Induk</h2>
+            <p class="card-subtitle">Pengelompokan utama untuk rekapitulasi laporan</p>
+          </div>
+          <button type="button" class="btn btn-soft btn-sm" id="btn-add-category">
+            <i data-lucide="plus"></i>
+            <span>Tambah</span>
+          </button>
+        </div>
+        <div class="table-responsive" id="categories-list"></div>
+      </div>
+
+      <!-- Daftar Jenis Sampah -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title"><i data-lucide="tags"></i> Jenis Sampah</h2>
+            <p class="card-subtitle">Setiap jenis terhubung ke kategori induk</p>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <select id="type-category-filter" class="form-control" style="width:auto;padding:6px 10px;">
+              <option value="">Semua Kategori</option>
+            </select>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-add-type">
+              <i data-lucide="plus"></i>
+              <span>Tambah Jenis</span>
+            </button>
+          </div>
+        </div>
+        <div class="table-responsive" id="types-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Kategori -->
+  <div class="modal-backdrop" id="category-modal">
+    <div class="modal modal-sm" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3 class="modal-title" id="category-modal-title">Tambah Kategori</h3>
+        <button type="button" class="modal-close" data-close="category-modal">
+          <i data-lucide="x" style="width:18px;height:18px;"></i>
+        </button>
+      </div>
+      <form id="category-form">
+        <div class="modal-body">
+          <input type="hidden" id="cat-id">
+          <div class="form-group mb-4">
+            <label class="form-label" for="cat-name">Nama Kategori <span class="required">*</span></label>
+            <input type="text" id="cat-name" class="form-control" maxlength="60" placeholder="Contoh: Organik" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cat-desc">Deskripsi</label>
+            <textarea id="cat-desc" class="form-control" maxlength="250" placeholder="Keterangan singkat kategori..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close="category-modal">Batal</button>
+          <button type="submit" class="btn btn-primary">
+            <i data-lucide="save"></i>
+            <span>Simpan</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Jenis Sampah -->
+  <div class="modal-backdrop" id="type-modal">
+    <div class="modal modal-sm" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3 class="modal-title" id="type-modal-title">Tambah Jenis Sampah</h3>
+        <button type="button" class="modal-close" data-close="type-modal">
+          <i data-lucide="x" style="width:18px;height:18px;"></i>
+        </button>
+      </div>
+      <form id="type-form">
+        <div class="modal-body">
+          <input type="hidden" id="type-id">
+          <div class="form-group mb-4">
+            <label class="form-label" for="type-category-id">Kategori Induk <span class="required">*</span></label>
+            <select id="type-category-id" class="form-control" required></select>
+          </div>
+          <div class="form-group mb-4">
+            <label class="form-label" for="type-name">Nama Jenis Sampah <span class="required">*</span></label>
+            <input type="text" id="type-name" class="form-control" maxlength="80" placeholder="Contoh: Botol Plastik PET" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="type-desc">Deskripsi</label>
+            <textarea id="type-desc" class="form-control" maxlength="250" placeholder="Penjelasan singkat jenis sampah..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close="type-modal">Batal</button>
+          <button type="submit" class="btn btn-primary">
+            <i data-lucide="save"></i>
+            <span>Simpan</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/vendor/lucide.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/categories.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "name": "simpas",
+  "version": "1.0.0",
+  "description": "SIMPAS - Sistem Informasi Manajemen Pengelolaan Sampah berbasis Node.js, Express, dan SQLite",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node --watch app.js",
+    "seed": "node scripts/seed-dummy.js",
+    "test": "node test/verify.js"
+  },
+  "keywords": [
+    "simpas",
+    "bank-sampah",
+    "waste-management",
+    "express",
+    "sqlite"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@libsql/client": "^0.18.0",
+    "chart.js": "^4.4.8",
+    "exceljs": "^4.4.0",
+    "express": "^4.21.2",
+    "jspdf": "^2.5.2",
+    "jspdf-autotable": "^3.8.4",
+    "lucide": "^0.475.0"
+  }
+}

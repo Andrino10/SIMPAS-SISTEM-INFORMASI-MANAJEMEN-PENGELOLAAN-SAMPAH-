@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data Sampah — SIMPAS</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div id="page-content" class="hidden">
+    <!-- Filter & Pencarian -->
+    <div class="card mb-4">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title"><i data-lucide="filter"></i> Pencarian &amp; Filter Data</h2>
+          <p class="card-subtitle">Saring berdasarkan kata kunci, rentang tanggal, kategori, jenis, atau urutan</p>
+        </div>
+        <a href="/input" class="btn btn-primary btn-sm">
+          <i data-lucide="plus"></i>
+          <span>Tambah Data</span>
+        </a>
+      </div>
+      <div class="card-body">
+        <div class="filter-bar">
+          <div class="form-group">
+            <label class="form-label" for="filter-search">Kata Kunci</label>
+            <input
+              type="text"
+              id="filter-search"
+              class="form-control"
+              placeholder="Cari petugas, lokasi, jenis, catatan..."
+            >
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="filter-start">Dari Tanggal</label>
+            <input type="date" id="filter-start" class="form-control">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="filter-end">Sampai Tanggal</label>
+            <input type="date" id="filter-end" class="form-control">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="filter-category">Kategori</label>
+            <select id="filter-category" class="form-control">
+              <option value="">Semua Kategori</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="filter-type">Jenis Sampah</label>
+            <select id="filter-type" class="form-control">
+              <option value="">Semua Jenis</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="filter-sort">Urutkan</label>
+            <select id="filter-sort" class="form-control">
+              <option value="newest">Terbaru</option>
+              <option value="oldest">Terlama</option>
+            </select>
+          </div>
+        </div>
+        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary btn-sm" id="btn-apply-filter">
+            <i data-lucide="search"></i>
+            <span>Terapkan Filter</span>
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-reset-filter">
+            <i data-lucide="rotate-ccw"></i>
+            <span>Reset Filter</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabel Data Sampah -->
+    <div class="card">
+      <div class="summary-strip">
+        <span>Menampilkan <strong id="summary-count">0</strong> data pencatatan</span>
+        <span>Total Berat: <strong id="summary-weight">0 kg</strong></span>
+      </div>
+      <div class="table-responsive" id="records-table-container"></div>
+    </div>
+  </div>
+
+  <!-- Modal Edit Data Sampah -->
+  <div class="modal-backdrop" id="edit-modal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title">
+      <div class="modal-header">
+        <h3 class="modal-title" id="edit-modal-title">Edit Data Sampah</h3>
+        <button type="button" class="modal-close" id="close-edit-modal" aria-label="Tutup">
+          <i data-lucide="x" style="width:18px;height:18px;"></i>
+        </button>
+      </div>
+      <form id="edit-form" novalidate>
+        <div class="modal-body">
+          <input type="hidden" id="edit-id">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="edit-date">Tanggal <span class="required">*</span></label>
+              <input type="date" id="edit-date" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="edit-officer">Nama Petugas <span class="required">*</span></label>
+              <input type="text" id="edit-officer" class="form-control" maxlength="100" required>
+            </div>
+            <div class="form-group full">
+              <label class="form-label" for="edit-source">Lokasi / Sumber <span class="required">*</span></label>
+              <input type="text" id="edit-source" class="form-control" maxlength="150" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="edit-category">Kategori <span class="required">*</span></label>
+              <select id="edit-category" class="form-control" required></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="edit-type">Jenis Sampah <span class="required">*</span></label>
+              <select id="edit-type" class="form-control" required></select>
+            </div>
+            <div class="form-group full">
+              <label class="form-label" for="edit-weight">Berat (kg) <span class="required">*</span></label>
+              <div class="input-with-unit">
+                <input type="number" id="edit-weight" class="form-control" step="0.01" min="0.01" required>
+                <span class="input-unit">kg</span>
+              </div>
+            </div>
+            <div class="form-group full">
+              <label class="form-label" for="edit-notes">Keterangan</label>
+              <textarea id="edit-notes" class="form-control" maxlength="500"></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancel-edit-modal">Batal</button>
+          <button type="submit" class="btn btn-primary" id="btn-save-edit">
+            <i data-lucide="save"></i>
+            <span>Simpan Perubahan</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/vendor/lucide.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/records.js"></script>
+</body>
+</html>

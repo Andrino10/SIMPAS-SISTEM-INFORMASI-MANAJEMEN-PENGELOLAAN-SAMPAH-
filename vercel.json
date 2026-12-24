@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "functions": {
+    "api/index.js": {
+      "includeFiles": "{views/**,public/**,node_modules/chart.js/dist/chart.umd.min.js,node_modules/lucide/dist/umd/lucide.min.js,node_modules/jspdf/dist/jspdf.umd.min.js,node_modules/jspdf-autotable/dist/jspdf.plugin.autotable.min.js}"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/api/index.js"
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — SIMPAS</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div id="page-content" class="hidden">
+    <!-- Kartu Statistik Utama -->
+    <section class="stats-grid" aria-label="Ringkasan Statistik Sampah">
+      <div class="stat-card highlight">
+        <div>
+          <div class="stat-label">Sampah Hari Ini</div>
+          <div class="stat-value" id="stat-today">0 kg</div>
+          <div class="stat-meta" id="meta-today">-</div>
+        </div>
+        <div class="stat-icon">
+          <i data-lucide="scale"></i>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div>
+          <div class="stat-label">Sampah Minggu Ini</div>
+          <div class="stat-value" id="stat-week">0 kg</div>
+          <div class="stat-meta" id="meta-week">-</div>
+        </div>
+        <div class="stat-icon">
+          <i data-lucide="calendar-days"></i>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div>
+          <div class="stat-label">Sampah Bulan Ini</div>
+          <div class="stat-value" id="stat-month">0 kg</div>
+          <div class="stat-meta" id="meta-month">-</div>
+        </div>
+        <div class="stat-icon">
+          <i data-lucide="calendar-range"></i>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div>
+          <div class="stat-label">Sampah Tahun Ini</div>
+          <div class="stat-value" id="stat-year">0 kg</div>
+          <div class="stat-meta" id="meta-year">-</div>
+        </div>
+        <div class="stat-icon">
+          <i data-lucide="trending-up"></i>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div>
+          <div class="stat-label">Total Data Pencatatan</div>
+          <div class="stat-value" id="stat-records">0</div>
+          <div class="stat-meta" id="meta-records">Total akumulasi: 0 kg</div>
+        </div>
+        <div class="stat-icon">
+          <i data-lucide="database"></i>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div>
+          <div class="stat-label">Jenis Paling Dominan</div>
+          <div class="stat-value" id="stat-dominant" style="font-size:20px;">Belum ada data</div>
+          <div class="stat-meta" id="meta-dominant">-</div>
+        </div>
+        <div class="stat-icon">
+          <i data-lucide="award"></i>
+        </div>
+      </div>
+    </section>
+
+    <!-- Grafik -->
+    <section class="grid-charts">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title"><i data-lucide="line-chart"></i> Perkembangan Jumlah Sampah</h2>
+            <p class="card-subtitle">Total berat harian selama 14 hari terakhir (kg)</p>
+          </div>
+          <a href="/reports" class="btn btn-secondary btn-sm">
+            <i data-lucide="file-bar-chart-2"></i>
+            <span>Lihat Laporan</span>
+          </a>
+        </div>
+        <div class="card-body">
+          <div class="chart-container">
+            <canvas id="trendChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title"><i data-lucide="pie-chart"></i> Komposisi Kategori</h2>
+            <p class="card-subtitle">Persentase seluruh sampah berdasarkan kategori</p>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="chart-container-sm">
+            <canvas id="categoryChart"></canvas>
+          </div>
+          <div id="category-legend" class="legend-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pencatatan Terbaru -->
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title"><i data-lucide="clock"></i> Pencatatan Terbaru</h2>
+          <p class="card-subtitle">Data sampah terakhir yang tersimpan di database</p>
+        </div>
+        <a href="/records" class="btn btn-soft btn-sm">
+          <i data-lucide="arrow-right"></i>
+          <span>Semua Data</span>
+        </a>
+      </div>
+      <div class="table-responsive" id="recent-container"></div>
+    </section>
+  </div>
+
+  <script src="/vendor/lucide.js"></script>
+  <script src="/vendor/chart.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

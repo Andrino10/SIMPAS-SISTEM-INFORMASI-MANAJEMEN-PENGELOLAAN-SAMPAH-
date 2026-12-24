@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pengaturan — SIMPAS</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div id="page-content" class="hidden">
+    <div class="grid-2">
+      <!-- Identitas Instansi / Unit -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title"><i data-lucide="building-2"></i> Identitas Unit Pengelola</h2>
+            <p class="card-subtitle">Digunakan pada kop laporan PDF, Excel, dan halaman cetak</p>
+          </div>
+        </div>
+        <div class="card-body">
+          <form id="settings-form" novalidate>
+            <div class="form-group mb-4">
+              <label class="form-label" for="organization_name">
+                Nama Instansi / Unit Bank Sampah <span class="required">*</span>
+              </label>
+              <input
+                type="text"
+                id="organization_name"
+                class="form-control"
+                maxlength="120"
+                placeholder="Contoh: Bank Sampah Bersih Sejahtera"
+                required
+              >
+            </div>
+
+            <div class="form-group mb-4">
+              <label class="form-label" for="organization_address">Alamat Lengkap</label>
+              <textarea
+                id="organization_address"
+                class="form-control"
+                maxlength="250"
+                placeholder="Contoh: Jl. Merdeka No. 10, Kelurahan Hijau"
+              ></textarea>
+            </div>
+
+            <div class="form-group mb-4">
+              <label class="form-label" for="manager_name">Nama Penanggung Jawab</label>
+              <input
+                type="text"
+                id="manager_name"
+                class="form-control"
+                maxlength="100"
+                placeholder="Contoh: Siti Rahmawati"
+              >
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="weight_unit">Satuan Berat Sistem</label>
+              <input type="text" id="weight_unit" class="form-control" value="Kilogram (kg)" disabled>
+              <span class="form-hint">Standar sistem SIMPAS menggunakan satuan kilogram (kg).</span>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="btn-save-settings">
+                <i data-lucide="save"></i>
+                <span>Simpan Pengaturan</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Informasi & Backup Database -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title"><i data-lucide="database"></i> Status &amp; Backup Database</h2>
+            <p class="card-subtitle" id="db-mode-subtitle">Memeriksa mode database...</p>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="stats-grid-4" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:18px;">
+            <div class="stat-card">
+              <div>
+                <div class="stat-label">Jumlah Kategori</div>
+                <div class="stat-value" id="db-stat-categories">0</div>
+              </div>
+              <div class="stat-icon">
+                <i data-lucide="folder-tree"></i>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div>
+                <div class="stat-label">Jumlah Jenis Sampah</div>
+                <div class="stat-value" id="db-stat-types">0</div>
+              </div>
+              <div class="stat-icon">
+                <i data-lucide="tags"></i>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div>
+                <div class="stat-label">Total Data Pencatatan</div>
+                <div class="stat-value" id="db-stat-records">0</div>
+              </div>
+              <div class="stat-icon">
+                <i data-lucide="table-2"></i>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div>
+                <div class="stat-label" id="db-stat-fourth-label">Ukuran Database</div>
+                <div class="stat-value" id="db-stat-size">-</div>
+              </div>
+              <div class="stat-icon">
+                <i data-lucide="hard-drive"></i>
+              </div>
+            </div>
+          </div>
+
+          <div class="info-box mb-4">
+            <i data-lucide="shield-check"></i>
+            <div>
+              Lakukan backup secara berkala untuk menjaga keamanan riwayat pencatatan sampah.
+              File backup berformat <strong>.json</strong> berisi seluruh kategori, jenis sampah, data pencatatan, dan pengaturan (kompatibel di lokal &amp; Vercel).
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-primary" id="btn-backup-db">
+            <i data-lucide="download"></i>
+            <span>Unduh Backup Data (.json)</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/vendor/lucide.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/settings.js"></script>
+</body>
+</html>
